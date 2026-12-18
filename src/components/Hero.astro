@@ -1,23 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../assets/ganesh.jpg';
-import { person, hero, leapview, projects } from '../data/profile';
-import { dayMonth, monthYear } from '../lib/format';
+import { person, hero, alloy, projects } from '../data/profile';
 
 // Scanning order: the name, who and where, the one-line offer, the actions. Beside them, the photo,
 // large, with three glass notes pinned around it, each something a visitor wants to know: how much
-// I ship at LeapView, what I build with, and what time it is for me right now.
+// I work on now, what I build with, and what time it is for me right now.
 const [first, ...rest] = person.name.split(' ');
 const last = rest.join(' ');
-const { mergedPRs, firstMerged, weekly } = leapview.stats;
-const since = firstMerged ? monthYear(firstMerged) : leapview.joined;
-const busiest = weekly.reduce((top, w) => (w.merged > top.merged ? w : top), weekly[0]);
-const max = Math.max(busiest?.merged ?? 1, 1);
 
-// LeapView is Go on DuckDB; then the tools my own projects use most often.
+// The tools my own projects use most often.
 const counts = new Map<string, number>();
 for (const tool of projects.flatMap((p) => p.stack)) counts.set(tool, (counts.get(tool) ?? 0) + 1);
-const toolkit = ['Go', 'DuckDB', ...[...counts].sort((a, b) => b[1] - a[1]).map(([tool]) => tool)].slice(0, 6);
+const toolkit = [...counts].sort((a, b) => b[1] - a[1]).map(([tool]) => tool).slice(0, 6);
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-name">
@@ -67,12 +62,9 @@ const toolkit = ['Go', 'DuckDB', ...[...counts].sort((a, b) => b[1] - a[1]).map(
     </figure>
 
     <a class="note pace" href="#work" style="--depth: 1.6">
-      <span class="label">LeapView, since {since}</span>
-      <span class="figure"><strong>{mergedPRs}</strong> merged pull requests</span>
-      <span class="bars" aria-hidden="true">
-        {weekly.map((w) => <i class:list={{ peak: w === busiest }} style={`--h:${Math.max(6, (w.merged / max) * 100)}%`} />)}
-      </span>
-      {busiest && <span class="label">Busiest week: {busiest.merged}, week of {dayMonth(busiest.week)}</span>}
+      <span class="label">Now at {person.company}, since {alloy.joined}</span>
+      <span class="figure"><strong>{alloy.name}</strong></span>
+      <span class="what">One page for every part number, built from CAD files and ERP data.</span>
     </a>
 
     <div class="note kit" style="--depth: 1">
@@ -370,7 +362,7 @@ const toolkit = ['Go', 'DuckDB', ...[...counts].sort((a, b) => b[1] - a[1]).map(
     line-height: 1;
   }
 
-  /* How much I ship: the weekly counts as bars, the busiest in the signal colour. */
+  /* What I work on now. */
   .pace {
     top: 9%;
     left: -2.5rem;
@@ -389,24 +381,9 @@ const toolkit = ['Go', 'DuckDB', ...[...counts].sort((a, b) => b[1] - a[1]).map(
     font-style: italic;
   }
 
-  .bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 2.25rem;
-    margin-block: 0.2rem;
-  }
-
-  .bars i {
-    flex: 1;
-    height: var(--h);
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--fg) 30%, transparent);
-  }
-
-  .bars i.peak {
-    background: var(--accent);
-    box-shadow: 0 0 0.6rem color-mix(in srgb, var(--accent) 60%, transparent);
+  .what {
+    font-size: 0.85rem;
+    line-height: 1.35;
   }
 
   /* What I build with. */
@@ -461,7 +438,7 @@ const toolkit = ['Go', 'DuckDB', ...[...counts].sort((a, b) => b[1] - a[1]).map(
     color: var(--accent);
   }
 
-  /* Narrow screens: the photo keeps its whole width clear and the notes sit below it, the LeapView
+  /* Narrow screens: the photo keeps its whole width clear and the notes sit below it, the Alloy Catalog
      note across the full width and the other two side by side. */
   @media (max-width: 63.99rem) {
     .visual {

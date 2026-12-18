@@ -1,6 +1,6 @@
 ---
 import github from '../data/github.json';
-import { leapview, projects, moreProjects, papers, person } from '../data/profile';
+import { upstream, projects, moreProjects, papers, person } from '../data/profile';
 
 // The numbers behind the page, as a row of glass readouts. All of them come from the data files.
 const ownStars = Object.entries(github.stars)
@@ -8,7 +8,7 @@ const ownStars = Object.entries(github.stars)
   .reduce((sum, [, stars]) => sum + stars, 0);
 
 const stats = [
-  { value: leapview.stats.mergedPRs, label: 'merged pull requests in LeapView', href: '#work' },
+  { value: upstream.length, label: 'merged upstream pull requests', href: '#background' },
   { value: projects.length + moreProjects.length, label: 'projects built and shipped', href: '#projects' },
   { value: ownStars, label: 'GitHub stars on my own projects', href: '#projects' },
   { value: papers.length, label: 'research papers', href: '#background' },
