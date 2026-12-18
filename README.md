@@ -2,13 +2,13 @@
 
 Source for my personal site: what I work on at [Flid AI](https://flid.ai/), my projects, open-source work, research, and how to hire me for freelance work.
 
-Built with [Astro](https://astro.build) as a static site. Its only JavaScript is small inline scripts (area tabs, chart readout, current-section marker, local time and the contact form's inline confirmation), and the page works without any of them.
+Built with [Astro](https://astro.build) as a static site. Its only JavaScript is small inline scripts (area tabs, current-section marker, local time and the contact form's inline confirmation), and the page works without any of them.
 
 ## Updating content
 
-Everything the site says lives in [`src/data/profile.ts`](src/data/profile.ts): the intro, LeapView work areas and their pull requests, projects, experience, papers, awards, certifications and freelance offers. Components only render that file, so most updates are a one-line edit there.
+Everything the site says lives in [`src/data/profile.ts`](src/data/profile.ts): the intro, the Alloy Catalog section, projects, experience, papers, awards, certifications and freelance offers. Components only render that file, so most updates are a one-line edit there.
 
-GitHub numbers (stars, merged LeapView pull requests, the weekly chart, upstream pull requests) come from a committed snapshot, [`src/data/github.json`](src/data/github.json). Refresh it with:
+GitHub numbers (stars and merged upstream pull requests) come from a committed snapshot, [`src/data/github.json`](src/data/github.json). Refresh it with:
 
 ```bash
 npm run sync:github
@@ -33,21 +33,21 @@ npm run preview   # serves dist/
 | --- | --- |
 | `src/data/profile.ts` | All site content |
 | `src/data/github.json` | GitHub snapshot, written by `scripts/sync-github.mjs` |
-| `src/components/` | One component per section, plus the Work chart (`MetricCard`) and the pull-request citation (`PR`) |
+| `src/components/` | One component per section, plus the pull-request citation (`PR`) |
 | `src/styles/global.css` | Colour, type and spacing tokens, cards and the disclosure pattern |
-| `src/pages/og.jpg.ts` | Generates the social preview image (name, photo and the LeapView pace note) at build time |
+| `src/pages/og.jpg.ts` | Generates the social preview image (name, photo and the Alloy Catalog note) at build time |
 | `src/scripts/` | Light/dark switch, pointer effects and card tilt |
 | `src/pages/robots.txt.ts` | robots.txt pointing at the generated sitemap |
 
 Design notes:
 
-- **Hero.** The photo is the centrepiece, large and sharp (a cleaned-up, sharpened 1200px master, served as WebP at quality 92 in sizes up to 1200px so high-density screens get full detail; it stays flat when the card tilts), with three glass notes pinned over its edges, each something a visitor wants to know: how much I ship at LeapView (merged pull requests, a bar per week, the busiest week), what I build with (LeapView's Go and DuckDB, then the tools my projects use most, counted from `profile.ts`), and the time in Mumbai right now with a link to email me. With a mouse the notes shift a few pixels at different depths; nothing moves on its own.
+- **Hero.** The photo is the centrepiece, large and sharp (a cleaned-up, sharpened 1200px master, served as WebP at quality 92 in sizes up to 1200px so high-density screens get full detail; it stays flat when the card tilts), with three glass notes pinned over its edges, each something a visitor wants to know: what I work on now (Alloy Catalog), what I build with (the tools my projects use most, counted from `profile.ts`), and the time in Mumbai right now with a link to email me. With a mouse the notes shift a few pixels at different depths; nothing moves on its own.
 - **Type and colour.** Display type is Instrument Serif (one weight; size and italics carry the hierarchy), body text Atkinson Hyperlegible Next, labels and data Atkinson Hyperlegible Mono. Content sits on glass panels over two soft auroras. Two editions: Deep field (dark, the default; signal lime) and Daylight (light; indigo), switched from the header with a circular View Transitions reveal and remembered. Contrast: Deep field fg 17.5:1, muted 8.4:1, lime 17.2:1; Daylight fg 17.9:1, muted 7.6:1, indigo 6.5:1.
 - **Pointer and type.** With a mouse, a ring sits on the cursor, moving with it instantly, and swells over anything clickable, a pool of light follows the pointer across every card, cards tilt with their heading lifted above them, and buttons lean toward the pointer. The name's letters flip up out of a blur on load and lift under the pointer. Section names decode from scrambled type the first time they scroll in (screen readers get the plain name). The first visit of a session opens with a one-second intro: the monogram and a count to 100.
 - **Visual hierarchy.** Each screen has one focal point, and the page runs in the order a visitor needs it: who I am and how to reach me, what I'm working on now, what I've built, what I offer, then background.
-- **Progressive disclosure.** The line people scan is always visible; detail opens on request: the six LeapView areas are tabs (all shown when JavaScript is off), each project's "How it works", older projects, internship details, and awards and certifications sit in native `<details>` elements, which find-in-page also opens.
-- **Evidence.** Every claim links to pull requests, repositories, papers or live demos. The LeapView chart can be explored by pointing at or tapping a week; the same numbers are in a "Weekly numbers" table.
-- **Motion.** One load sequence (the name flips in, the hero lines and notes rise out of a blur), sections that come into focus as they scroll in, chart bars that grow as the chart scrolls into view, a header that tints as you scroll, animated disclosures and tabs, and a nav marker for the section being read. All of it is off under reduced motion, and nothing depends on it.
+- **Progressive disclosure.** The line people scan is always visible; detail opens on request: the five Alloy Catalog areas are tabs (all shown when JavaScript is off), each project's "How it works", older projects, internship details, and awards and certifications sit in native `<details>` elements, which find-in-page also opens.
+- **Evidence.** Every claim links to pull requests, repositories, papers or live demos. Alloy Catalog is described only from what alloycatalog.com says in public.
+- **Motion.** One load sequence (the name flips in, the hero lines and notes rise out of a blur), sections that come into focus as they scroll in, a header that tints as you scroll, animated disclosures and tabs, and a nav marker for the section being read. All of it is off under reduced motion, and nothing depends on it.
 - **A build gotcha.** Astro's CSS minifier folds `animation-timeline` into the `animation` shorthand, which browsers reject. Scroll-driven animations therefore set their timeline in a separate rule.
 
 ## Deployment

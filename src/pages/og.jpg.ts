@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
-import { person, leapview } from '../data/profile';
+import { person, alloy } from '../data/profile';
 
 const require = createRequire(import.meta.url);
 const font = (family: string, weight: number, style = 'normal') =>
@@ -24,8 +24,6 @@ export const GET: APIRoute = async () => {
     // Builds run from the project root; import.meta.url points into the build output.
     readFile(join(process.cwd(), 'src/assets/ganesh.jpg')),
   ]);
-  const { mergedPRs } = leapview.stats;
-  const weeks = leapview.stats.weekly.map((w) => w.merged);
   const [first, ...rest] = person.name.split(' ');
 
   const text = h('div', { position: 'absolute', left: 80, top: 90, display: 'flex', flexDirection: 'column', width: 620 }, [
@@ -47,8 +45,7 @@ export const GET: APIRoute = async () => {
     ],
   );
 
-  // The hero's LeapView note: the count, then a bar per week with the busiest lit.
-  const busiest = Math.max(...weeks, 1);
+  // The hero's note: what I work on now.
   const note = h(
     'div',
     {
@@ -64,25 +61,9 @@ export const GET: APIRoute = async () => {
       border: '1px solid rgba(255,255,255,0.14)',
     },
     [
-      h('div', { fontSize: 16, color: '#a2a6c0' }, 'LeapView'),
-      h('div', { display: 'flex', alignItems: 'baseline', marginTop: 4 }, [
-        h('div', { fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 52, color: '#c8ff4d', lineHeight: 1 }, String(mergedPRs)),
-        h('div', { fontSize: 18, marginLeft: 10 }, 'merged PRs'),
-      ]),
-      h(
-        'div',
-        { display: 'flex', alignItems: 'flex-end', height: 44, marginTop: 10 },
-        weeks.map((w, i) =>
-          h('div', {
-            display: 'flex',
-            flex: 1,
-            height: Math.max(4, Math.round((w / busiest) * 44)),
-            marginLeft: i ? 4 : 0,
-            borderRadius: 2,
-            backgroundColor: w === busiest ? '#c8ff4d' : 'rgba(238,238,246,0.3)',
-          }),
-        ),
-      ),
+      h('div', { fontSize: 16, color: '#a2a6c0' }, `Now at ${person.company}`),
+      h('div', { fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 40, color: '#c8ff4d', lineHeight: 1, marginTop: 6 }, alloy.name),
+      h('div', { fontSize: 15, marginTop: 8, lineHeight: 1.3 }, 'One page for every part number.'),
     ],
   );
 

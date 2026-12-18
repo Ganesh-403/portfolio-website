@@ -83,15 +83,20 @@ const count = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    /* An odd number of projects: the last one takes the full row. */
+    .project:last-child {
+      grid-column: span 2;
+    }
   }
 
-  /* A bento: the first, fourth and sixth projects take two columns, so every row is full. */
+  /* A bento: the first and last projects take two columns, so every row is full (2+1, 1+1+1, 1+2). */
   @media (min-width: 66rem) {
     .grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .project:is(:nth-child(1), :nth-child(4), :nth-child(6)) {
+    .project:is(:nth-child(1), :nth-child(7)) {
       grid-column: span 2;
     }
 

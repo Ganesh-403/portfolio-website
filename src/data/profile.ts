@@ -21,9 +21,9 @@ export const person = {
     sponsors: 'https://github.com/sponsors/Ganesh-403',
   },
   // Shown in <title>, meta description and the Open Graph image.
-  headline: 'Platform engineer at Flid AI, working on open-source analytics in Go',
+  headline: 'Platform engineer at Flid AI, working on Alloy Catalog',
   description:
-    'Ganesh Kambli is a platform engineer at Flid AI, based in Mumbai, working on LeapView, open-source BI in Go and DuckDB. He also builds software for clients end to end, from first design to deployment.',
+    'Ganesh Kambli is a platform engineer at Flid AI, based in Mumbai, working on Alloy Catalog, a searchable catalog of a company’s CAD and engineering data. He also builds software for clients end to end, from first design to deployment.',
 };
 
 export const hero = {
@@ -31,83 +31,40 @@ export const hero = {
 };
 
 export type PullRequest = { repo: string; number: number; title: string };
-const lv = (number: number, title: string): PullRequest => ({ repo: 'flidai/leapview', number, title });
-
-export const leapview = {
-  name: 'LeapView',
-  url: 'https://github.com/flidai/leapview',
-  site: 'https://leapview.dev/',
-  tagline: 'Define metrics in code. Explore them everywhere.',
+// Alloy Catalog is described only from what alloycatalog.com says in public.
+export const alloy = {
+  name: 'Alloy Catalog',
+  url: 'https://alloycatalog.com/',
+  tagline: 'Engineering master data, ready for AI.',
   summary:
-    'Open-source BI: teams define a metric once in Git and use it in dashboards, APIs and AI tools, with the same access rules everywhere. Go on DuckDB, Apache-2.0.',
+    'One page for every part number, built from a company’s CAD files and ERP. It reads CAD, PDM and ERP data and shows models, drawings, bills of materials, where-used and stock together, with the source system beside each value.',
   // What I do there, in one line.
-  focus:
-    'I work on the parts that have to be right: who can see which data, how fast queries come back, and whether a release installs and upgrades cleanly.',
+  focus: 'I’m an engineer at Flid AI, on the team that builds it.',
   joined: 'August 2026',
-  stats: github.leapview,
-  stars: github.stars['flidai/leapview'],
   areas: [
     {
-      title: 'Releases and supply chain',
-      body: 'Reproducible Nix builds, signed provenance and SPDX SBOMs attached to every release candidate, and qualified Linux desktop installers.',
-      prs: [
-        lv(800, 'Bind signed provenance and SPDX to release candidates'),
-        lv(845, 'Build and qualify Linux desktop installers'),
-        lv(1002, 'Prepare v0.4.0-alpha.1'),
-      ],
+      title: 'One page per part',
+      body: 'Models, drawings, bills of materials, where-used information and stock come together on one page per part number. Each value shows which system it came from, and gaps are shown openly.',
     },
     {
-      title: 'Upgrades and recovery',
-      body: 'Backup and restore, a durable recovery ledger, and schema upgrades tested against real release candidates, so self-hosted installs can move forward safely.',
-      prs: [
-        lv(372, 'Durable scheduled recovery ledger'),
-        lv(646, 'Qualify a real candidate through the 019 to 020 upgrade'),
-        lv(992, 'Native PostgreSQL bootstrap and Compose qualification'),
-      ],
+      title: 'Search',
+      body: 'Find parts by type, material, size, weight or where they are used, in English or Danish. Similar parts and variants are shown for each part, which helps reduce duplicates.',
     },
     {
-      title: 'Governed semantic layer',
-      body: 'Access grants compiled into typed row and column predicates, plus ODCS 3.1 export, OpenLineage and dbt interoperability.',
-      prs: [
-        lv(496, 'Compile access grants and typed predicates'),
-        lv(550, 'ODCS 3.1 export'),
-        lv(475, 'dbt warehouse-boundary integration'),
-      ],
+      title: 'Ask the agent',
+      body: 'An AI agent answers questions and links every part and document it mentions. An API and an MCP server let assistants such as Copilot, ChatGPT and Claude use the same data, with each user’s own access rights.',
     },
     {
-      title: 'Query performance',
-      body: 'Arrow streaming for governed queries and a result cache that keeps every access check in place.',
-      prs: [
-        lv(409, 'Qualify direct governed Arrow streaming'),
-        lv(384, 'Result identity in the cache lifecycle'),
-        lv(916, 'Stream authenticated semantic Arrow responses'),
-      ],
+      title: 'Data quality',
+      body: 'Parts are sorted into classes by rule, and data quality is measured for each company: completeness, consistency, uniqueness and agreement with the ERP.',
     },
     {
-      title: 'Security and identity',
-      body: 'SCIM deactivation that revokes agent (MCP) sessions, credential lifecycle recovery, and a hardened Chainguard runtime image.',
-      prs: [
-        lv(695, 'SCIM deactivation revokes MCP sessions'),
-        lv(947, 'Credential lifecycle recovery'),
-        lv(382, 'Hardened Chainguard runtime image'),
-      ],
-    },
-    {
-      title: 'Reliability',
-      body: 'Service-level indicators and burn-rate alerts for dashboard refresh, W3C trace context, and the runbooks that go with them.',
-      prs: [
-        lv(393, 'Dashboard refresh reliability SLI'),
-        lv(403, 'Fast-burn alert'),
-        lv(387, 'W3C trace context'),
-      ],
+      title: 'Read-only by design',
+      body: 'It never writes to CAD files, the vault or the ERP. Original CAD files stay on the customer’s network; only extracted data and preview images leave it. Hosting is in the EU, and data can be exported as CSV or JSON at any time.',
     },
   ],
-  alsoAt: {
-    name: 'Alloy Catalog',
-    url: 'https://alloycatalog.com/',
-    // Completes the sentence "I also work on Alloy Catalog, …"
-    body: "Flid's engineering master-data catalog with a built-in AI agent.",
-  },
+  // Systems it reads, as listed on the public site.
+  reads: ['Autodesk Inventor and Vault', 'Siemens Solid Edge', 'SolidWorks', 'PTC Creo', 'Siemens NX', 'STEP and DWF files'],
 };
 
 export type Project = {
@@ -141,21 +98,20 @@ export const projects: Project[] = [
     links: [{ label: 'Live demo', url: 'https://semantic-plagiarism-detector.streamlit.app/' }],
   },
   {
-    name: 'envtether',
-    summary: 'A static analyzer for application configuration.',
-    body: 'Finds every environment variable a Python project reads, flags drift between .env files, Docker Compose and CI, and catches hardcoded secrets using patterns plus entropy checks. Reports in SARIF for GitHub code scanning.',
-    stack: ['Python', 'AST analysis', 'SARIF'],
-    repo: 'https://github.com/Ganesh-403/envtether',
-    stars: stars('Ganesh-403/envtether'),
-    links: [{ label: 'PyPI', url: 'https://pypi.org/project/envtether/' }],
+    name: 'GPU Huffman',
+    summary: 'Huffman frequency counting on CPU, OpenMP and CUDA.',
+    body: 'Benchmarks the same character-frequency count across a single CPU thread, OpenMP, and three CUDA kernels: global atomics, shared-memory histograms and warp-level aggregation, with throughput reports per run.',
+    stack: ['C++17', 'CUDA', 'OpenMP'],
+    repo: 'https://github.com/Ganesh-403/GPU-huffman',
+    stars: stars('Ganesh-403/GPU-huffman'),
   },
   {
-    name: 'HoneyCloud',
-    summary: 'Decoy servers that record, score and profile attackers.',
-    body: 'Fake SSH, FTP, HTTP, Telnet, SMTP and RDP services capture attack traffic, score it with machine learning, map it to MITRE ATT&CK and stream it to a live dashboard. Rewritten in Rust; the research behind it became two papers.',
-    stack: ['Rust', 'Axum', 'Tokio', 'PostgreSQL', 'WebSockets'],
-    repo: 'https://github.com/Ganesh-403/honeycloud',
-    stars: stars('Ganesh-403/honeycloud'),
+    name: 'AWS URL shortener',
+    summary: 'A serverless URL shortener on AWS.',
+    body: 'A static frontend on S3 behind CloudFront calls API Gateway, which runs Lambda functions that create and look up short links in DynamoDB.',
+    stack: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'S3', 'CloudFront'],
+    repo: 'https://github.com/Ganesh-403/aws-url-shortener',
+    stars: stars('Ganesh-403/aws-url-shortener'),
   },
   {
     name: 'SVF',
@@ -166,31 +122,29 @@ export const projects: Project[] = [
     stars: stars('Ganesh-403/SVF'),
   },
   {
-    name: 'GPU Huffman',
-    summary: 'Huffman frequency counting on CPU, OpenMP and CUDA.',
-    body: 'Benchmarks the same character-frequency count across a single CPU thread, OpenMP, and three CUDA kernels: global atomics, shared-memory histograms and warp-level aggregation, with throughput reports per run.',
-    stack: ['C++17', 'CUDA', 'OpenMP'],
-    repo: 'https://github.com/Ganesh-403/GPU-huffman',
-    stars: stars('Ganesh-403/GPU-huffman'),
+    name: 'HoneyCloud',
+    summary: 'Decoy servers that record, score and profile attackers.',
+    body: 'Fake SSH, FTP, HTTP, Telnet, SMTP and RDP services capture attack traffic, score it with machine learning, map it to MITRE ATT&CK and stream it to a live dashboard. Rewritten in Rust; the research behind it became two papers.',
+    stack: ['Rust', 'Axum', 'Tokio', 'PostgreSQL', 'WebSockets'],
+    repo: 'https://github.com/Ganesh-403/honeycloud',
+    stars: stars('Ganesh-403/honeycloud'),
+  },
+  {
+    name: 'envtether',
+    summary: 'A static analyzer for application configuration.',
+    body: 'Finds every environment variable a Python project reads, flags drift between .env files, Docker Compose and CI, and catches hardcoded secrets using patterns plus entropy checks. Reports in SARIF for GitHub code scanning.',
+    stack: ['Python', 'AST analysis', 'SARIF'],
+    repo: 'https://github.com/Ganesh-403/envtether',
+    stars: stars('Ganesh-403/envtether'),
+    links: [{ label: 'PyPI', url: 'https://pypi.org/project/envtether/' }],
   },
 ];
 
 export const moreProjects: { name: string; body: string; url: string; demo?: string }[] = [
   {
-    name: 'Flight Delay AI',
-    body: 'XGBoost delay predictions explained with SHAP, with weather cached in Redis and live updates over WebSockets.',
-    url: 'https://github.com/Ganesh-403/FlightDelayAI',
-  },
-  {
-    name: 'AWS URL shortener',
-    body: 'Serverless on Lambda, API Gateway, DynamoDB, S3 and CloudFront.',
-    url: 'https://github.com/Ganesh-403/aws-url-shortener',
-    demo: 'https://d3461bhuac6sr6.cloudfront.net/',
-  },
-  {
-    name: 'RailExp',
-    body: 'A legacy Flask railway system rebuilt as FastAPI and React, shipped with Docker.',
-    url: 'https://github.com/Ganesh-403/Rail-Exp',
+    name: 'Student feedback form',
+    body: 'A Flask feedback portal with role-based sign-in, an admin dashboard, SQLite and automated tests.',
+    url: 'https://github.com/Ganesh-403/student-feedback-form-stqa',
   },
   {
     name: 'Aura Wellness',
@@ -241,7 +195,7 @@ export const experience: Role[] = [
     start: 'Aug 2026',
     end: 'now',
     place: 'remote from Mumbai',
-    note: 'LeapView: governed data access, query performance, releases and upgrades.',
+    note: 'Alloy Catalog, Flid AI’s searchable catalog of engineering data.',
   },
   {
     title: 'Java Developer, Backend and Microservices',
@@ -324,18 +278,15 @@ export const offers: Offer[] = [
     title: 'An existing system, taken further',
     body: 'New features, faster queries, AI connected to your own data, or fixes for the parts that keep breaking, without starting over.',
     proof: [
-      lv(409, 'Governed Arrow streaming'),
-      lv(943, 'Recover truncated agent responses before executing tools'),
+      { repo: 'riscv/riscv-unified-db', number: 2481, title: 'Add missing Smctr CSR models and CTR depth parameter' },
+      { repo: 'riscv/riscv-unified-db', number: 2461, title: 'Populate long_name for LRSC, MISA, and trap parameters' },
     ],
   },
   {
     title: 'Ready for real users',
     body: 'Releases you can repeat, upgrades that don’t lose data, access control and monitoring, so it keeps working after launch.',
-    proof: [
-      lv(800, 'Signed provenance and SBOMs'),
-      lv(646, 'Qualified upgrade path'),
-      lv(393, 'Dashboard refresh reliability SLI'),
-    ],
+    proof: [{ repo: 'Apicurio/apicurio-registry', number: 9467, title: 'Replace custom HSTSFilter with Quarkus-managed security headers' }],
+    projects: ['AWS URL shortener'],
   },
 ];
 

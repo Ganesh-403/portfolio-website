@@ -1,7 +1,5 @@
 ---
-import MetricCard from './MetricCard.astro';
-import PR from './PR.astro';
-import { leapview } from '../data/profile';
+import { alloy } from '../data/profile';
 
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
@@ -11,16 +9,16 @@ const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   <div class="feature card">
     <div class="about">
-      <h3 class="title"><a href={leapview.url}>{leapview.name}</a></h3>
-      <p class="tagline">{leapview.tagline}</p>
-      <p class="summary">{leapview.summary}</p>
-      <p class="focus">{leapview.focus}</p>
+      <h3 class="title"><a href={alloy.url}>{alloy.name}</a></h3>
+      <p class="tagline">{alloy.tagline}</p>
+      <p class="summary">{alloy.summary}</p>
+      <p class="focus">{alloy.focus}</p>
 
       {/* Areas: one at a time once the script turns the list into tabs; without it, all of them show. */}
       <div class="areas" data-tabs>
-        <div class="tablist" role="tablist" aria-label="Areas I work on" hidden>
+        <div class="tablist" role="tablist" aria-label="What Alloy Catalog does" hidden>
           {
-            leapview.areas.map((area, i) => (
+            alloy.areas.map((area, i) => (
               <button
                 type="button"
                 role="tab"
@@ -35,35 +33,27 @@ const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           }
         </div>
         {
-          leapview.areas.map((area) => (
+          alloy.areas.map((area) => (
             <div class="panel" id={`area-${slug(area.title)}`} data-tab={`tab-${slug(area.title)}`}>
               <h4 class="panel-title">{area.title}</h4>
               <p>{area.body}</p>
-              <ul class="prs" aria-label={`Pull requests for ${area.title.toLowerCase()}`}>
-                {area.prs.map((pr) => (
-                  <li>
-                    <PR pr={pr} full />
-                  </li>
-                ))}
-              </ul>
             </div>
           ))
         }
       </div>
     </div>
 
-    <div class="numbers-side">
-      <MetricCard />
+    <div class="side">
+      <h4 class="reads-title">Reads from</h4>
+      <ul class="reads">
+        {alloy.reads.map((system) => <li>{system}</li>)}
+      </ul>
+      <p class="reads-note">Read-only: it never writes back to these systems.</p>
     </div>
   </div>
 
   <p class="links">
-    <a href={leapview.url}>LeapView on GitHub</a>
-    <a href={leapview.site}>leapview.dev</a>
-    <a href={`https://github.com/flidai/leapview/pulls?q=is%3Apr+is%3Amerged+author%3AGanesh-403`}>All my merged pull requests</a>
-  </p>
-  <p class="also">
-    I also work on <a href={leapview.alsoAt.url}>{leapview.alsoAt.name}</a>, {leapview.alsoAt.body}
+    <a href={alloy.url}>alloycatalog.com</a>
   </p>
 </section>
 
@@ -118,17 +108,41 @@ const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     }
   }
 
+  .reads-title {
+    font-size: var(--step-0);
+    font-weight: 700;
+  }
+
+  .reads {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .reads li {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--glass-line);
+    border-radius: 0.75rem;
+    background: var(--glass);
+  }
+
+  .reads-note {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
   .about,
-  .numbers-side {
+  .side {
     padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
   }
 
-  .numbers-side {
+  .side {
     border-top: 1px solid var(--line);
   }
 
   @media (min-width: 60rem) {
-    .numbers-side {
+    .side {
       border-top: 0;
       border-left: 1px solid var(--line);
     }
@@ -248,21 +262,10 @@ const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     }
   }
 
-  .prs {
-    display: grid;
-    gap: 0.5rem;
-    margin-top: 1rem;
-  }
-
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.75rem;
     margin-top: 1.75rem;
-  }
-
-  .also {
-    margin-top: 1rem;
-    color: var(--muted);
   }
 </style>
